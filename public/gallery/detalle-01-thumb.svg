@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="405" viewBox="0 0 540 405" role="img" aria-label="Detalle">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#181818"/>
+      <stop offset="100%" stop-color="#2e2a27"/>
+    </linearGradient>
+    <pattern id="grain" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1" fill="#fff" fill-opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="540" height="405" fill="url(#g)"/>
+  <rect width="540" height="405" fill="url(#grain)"/>
+  <circle cx="389" cy="113" r="113" fill="#d4a06a" fill-opacity="0.10"/>
+  <rect x="65" y="251" width="302" height="65" rx="2" fill="#000" fill-opacity="0.18"/>
+  <text x="54" y="316" font-family="Georgia, 'Times New Roman', serif" font-size="38" fill="#f3ece4">Detalle</text>
+  <text x="54" y="340" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#d2c2ae" letter-spacing="5">EDITAR ? REEMPLAZAR FOTO</text>
+</svg>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-label="Fade + textura">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1715"/>
+      <stop offset="100%" stop-color="#3a2f28"/>
+    </linearGradient>
+    <pattern id="grain" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1" fill="#fff" fill-opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#g)"/>
+  <rect width="1200" height="1500" fill="url(#grain)"/>
+  <circle cx="864" cy="420" r="336" fill="#d4a06a" fill-opacity="0.10"/>
+  <rect x="144" y="930" width="672" height="240" rx="2" fill="#000" fill-opacity="0.18"/>
+  <text x="120" y="1170" font-family="Georgia, 'Times New Roman', serif" font-size="84" fill="#f3ece4">Fade + textura</text>
+  <text x="120" y="1260" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#d2c2ae" letter-spacing="5">EDITAR ? REEMPLAZAR FOTO</text>
+</svg>

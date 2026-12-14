@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Arreglo de barba">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171311"/>
+      <stop offset="100%" stop-color="#2b211c"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8895b" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#b8895b" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="960" cy="180" r="260" fill="#b8895b" fill-opacity="0.08"/>
+  <circle cx="180" cy="760" r="220" fill="#b8895b" fill-opacity="0.06"/>
+  <g fill="none" stroke="url(#acc)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M430 280 l120 340 l120 -340" />
+    <path d="M470 520 h200" />
+    <circle cx="860" cy="430" r="92" />
+    <path d="M800 430 c20 -50 90 -55 120 -5 c20 35 0 78 -35 98" />
+  </g>
+  <text x="80" y="760" font-family="Georgia, 'Times New Roman', serif" font-size="72" fill="#f5f1eb" letter-spacing="2">Arreglo de barba</text>
+  <text x="80" y="805" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#c9b8a3" letter-spacing="6">BARBER?A NORTE ? EDITAR FOTO</text>
+</svg>

@@ -1,13 +1,13 @@
 {
-  "name": "Hair Fitness",
-  "short_name": "HairFit",
-  "description": "Tu Barberia, a un toque. Accede con tu número de teléfono.",
+  "name": "Barbería Norte",
+  "short_name": "Norte",
+  "description": "Barbería local con estilo. Reserva tu turno en línea.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#070d13",
-  "theme_color": "#070d13",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b0b0b",
   "lang": "es",
   "icons": [
     {

@@ -144,6 +144,48 @@ npx -y @insforge/cli db query "UPDATE public.profiles SET role='admin' WHERE pho
 
 **Pendiente de verificación en dispositivo real (no comprobable desde este entorno):** hover pegajoso en táctil, safe-areas con notch, teclado iOS sin zoom, swipe-to-close del modal de galería, apertura de enlaces `sms:`/`wa.me` en Android/iOS.
 
+## Despliegue en Cloudflare Pages (demo)
+
+**Decisión (2026-12-16):** Cloudflare Pages con Git integration (repo `albert8712/hairfitness`, rama `main`), dominio gratis `https://barberia-norte.pages.dev`. No se usa dominio propio por ahora.
+
+### Archivos de despliegue incluidos
+
+- `public/_redirects` — fallback SPA: `/* /index.html 200` (necesario por `BrowserRouter`).
+- `public/_headers` — cache inmutable para `/assets/*`, `no-cache` para `index.html`, cabeceras básicas de seguridad.
+- `public/robots.txt` — `Disallow: /` temporal (demo con contenido placeholder).
+- `.nvmrc` — Node 22 (Cloudflare Pages: fijar también `NODE_VERSION=22`).
+- `index.html` / `public/manifest.webmanifest` — branding “Barbería Norte”, `theme-color #0b0b0b`, `meta robots noindex`.
+
+### Configuración en Cloudflare Dashboard
+
+1. Workers & Pages → Create → Pages → Connect to Git → `albert8712/hairfitness` (rama `main`).
+2. Build command: `npm run build`
+3. Build output directory: `dist`
+4. Root directory: `/`
+5. Variables de entorno (Production y Preview):
+   - `VITE_INSFORGE_BASE_URL=https://k85m2f4b.us-east.insforge.app`
+   - `VITE_INSFORGE_ANON_KEY=<anon_key pública>`
+   - `VITE_DEFAULT_COUNTRY_CODE=53`
+   - `NODE_VERSION=22`
+6. Deploy. URL esperada: `https://barberia-norte.pages.dev` (o `barberia-norte-demo.pages.dev` si el nombre está ocupado).
+
+> Cloudflare construye en su CI y **no** lee `.env.local`. Si faltan las variables `VITE_*`, la app compila pero falla al autenticarse/reservar.
+
+### Verificación post-deploy
+
+- [ ] `/`, `/entrar`, `/reservar`, `/mis-reservas`, `/admin` cargan sin 404 (fallback SPA).
+- [ ] Registro con PIN de 4 dígitos + login + logout + selector de cuentas.
+- [ ] Reserva completa y aparece en “Mis reservas”.
+- [ ] Admin: ver por fecha, cancelar, botones SMS/WhatsApp con mensaje prellenado.
+- [ ] Sin errores CORS/401 en consola; requests a InsForge 200.
+- [ ] Prueba en iOS Safari y Android Chrome (safe-areas, teclado, 100dvh).
+
+### Notas para la demo
+
+- Regenerar disponibilidad (30 días) desde `/admin` antes de mostrar.
+- El usuario demo anterior `+525500000001` tenía PIN `123456`; la UI ahora usa PIN de 4 dígitos. Crear/actualizar una cuenta demo con PIN `1234` antes de la demo.
+- Mantener `noindex` mientras haya placeholders `EDITAR`; quitar `robots.txt`/meta robots al publicar el sitio real.
+
 ## Plan de tareas
 
 Leyenda: `[x]` hecho · `[ ]` pendiente · `[~]` en progreso.
@@ -181,15 +223,17 @@ Leyenda: `[x]` hecho · `[ ]` pendiente · `[~]` en progreso.
 - [x] Botones SMS / WhatsApp al cliente con mensaje profesional de cancelación prellenado.
 - [x] Generar disponibilidad por fecha (inicio/fin/intervalo).
 
-### Fase 5 — Siguientes mejoras (pendiente)
+### Fase 5 — Despliegue / siguientes mejoras
+- [~] Despliegue Cloudflare Pages (archivos/config preparados; falta conectar repo en dashboard y verificar URL).
 - [ ] Reemplazar placeholders de `src/content/*` y fotos en `public/` por datos reales.
+- [ ] Regenerar slots 30 días y crear cuenta demo con PIN `1234` antes de enseñar.
 - [ ] Prueba en dispositivo real (iOS/Android): safe-areas, teclado, sms/wa links, swipe galería.
+- [ ] Quitar `noindex`/`robots.txt Disallow` cuando sea el sitio definitivo.
 - [ ] Evitar doble reserva también en UI con refresco optimista/estado en tiempo real (opcional realtime).
 - [ ] Bloquear slots pasados con mayor precisión por zona horaria (hoy se filtra por fecha en UI).
 - [ ] Panel admin: editar/cerrar días, ver rango semanal, marcar completada.
 - [ ] Confirmación por WhatsApp/SMS automática al reservar (requiere proveedor).
 - [ ] Tests (unit + e2e flujo reserva/cancelación).
-- [ ] Despliegue (Vercel/InsForge) + variables de entorno de producción.
 
 ## Notas de seguridad
 

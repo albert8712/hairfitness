@@ -20,7 +20,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: 'corte-01',
     src: '/gallery/corte-01.webp',
-    thumbSrc: '/gallery/corte-01-thumb.svg',
+    thumbSrc: '/gallery/corte-01-thumb.webp',
     alt: 'Corte fade con textura en la parte superior',
     caption: 'Fade medio + textura',
     tags: ['cortes'],
@@ -30,7 +30,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: 'corte-02',
     src: '/gallery/corte-02.webp',
-    thumbSrc: '/gallery/corte-02-thumb.svg',
+    thumbSrc: '/gallery/corte-02-thumb.webp',
     alt: 'Corte clásico peinado hacia atrás',
     caption: 'Clásico con volumen',
     tags: ['cortes'],
@@ -40,7 +40,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: 'barba-01',
     src: '/gallery/barba-01.webp',
-    thumbSrc: '/gallery/barba-01-thumb.svg',
+    thumbSrc: '/gallery/barba-01-thumb.webp',
     alt: 'Barba perfilada con líneas definidas',
     caption: 'Perfilado de barba',
     tags: ['barba'],
@@ -50,7 +50,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: 'detalle-01',
     src: '/gallery/detalle-01.webp',
-    thumbSrc: '/gallery/detalle-01-thumb.svg',
+    thumbSrc: '/gallery/detalle-01-thumb.webp',
     alt: 'Detalle de acabado a navaja',
     caption: 'Acabado a navaja',
     tags: ['detalle'],
@@ -60,7 +60,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: 'local-01',
     src: '/gallery/local-01.webp',
-    thumbSrc: '/gallery/local-01-thumb.svg',
+    thumbSrc: '/gallery/local-01-thumb.webp',
     alt: 'Interior de la barbería',
     caption: 'El espacio',
     tags: ['local'],
@@ -69,8 +69,8 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: 'corte-03',
-    src: '/gallery/corte-03.svg',
-    thumbSrc: '/gallery/corte-03-thumb.svg',
+    src: '/gallery/corte-03.webp',
+    thumbSrc: '/gallery/corte-03-thumb.webp',
     alt: 'Degradado bajo con línea natural',
     caption: 'Low fade',
     tags: ['cortes'],

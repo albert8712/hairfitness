@@ -1,7 +1,7 @@
 {
   "name": "Hair Fitness",
   "short_name": "HairFit",
-  "description": "Tu entrenamiento, a un toque. Accede con tu número de teléfono.",
+  "description": "Tu Barberia, a un toque. Accede con tu número de teléfono.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

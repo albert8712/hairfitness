@@ -23,11 +23,6 @@ export function Footer() {
               Facebook
             </a>
           )}
-          {location.social.tiktok && (
-            <a href={location.social.tiktok} target="_blank" rel="noopener noreferrer">
-              TikTok
-            </a>
-          )}
           <a href={`tel:${location.phoneE164}`}>Llamar</a>
         </div>
       </div>

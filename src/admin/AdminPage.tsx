@@ -213,10 +213,6 @@ export function AdminPage() {
               <Button variant="ghost" loading={genBusy} onClick={() => void handleGenerateSlots()}>Generar horarios</Button>
             </div>
           </div>
-
-          <div className="warn-note" style={{ marginTop: 16 }}>
-            <strong>Nota:</strong> el rol admin se asigna manualmente por SQL/CLI. Para promover un usuario: <code>UPDATE public.profiles SET role='admin' WHERE phone='+52...';</code>
-          </div>
         </div>
       </main>
     </>

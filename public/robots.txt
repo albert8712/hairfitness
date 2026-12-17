@@ -1,2 +1,26 @@
+# Demo: permitimos crawlers para que las redes generen previews,
+# pero el index.html mantiene meta robots noindex,nofollow.
 User-agent: *
-Disallow: /
+Allow: /
+
+# Bots de preview de enlaces
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: Discordbot
+Allow: /

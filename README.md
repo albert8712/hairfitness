@@ -152,9 +152,9 @@ npx -y @insforge/cli db query "UPDATE public.profiles SET role='admin' WHERE pho
 
 ### Archivos de despliegue incluidos
 
-- `wrangler.jsonc` — config del Worker: `assets.directory = ./dist` y `assets.not_found_handling = "single-page-application"` (fallback SPA para `BrowserRouter`, sin `_redirects`).
+- `wrangler.jsonc` + `@cloudflare/vite-plugin` — config del Worker con `assets.not_found_handling = "single-page-application"` (fallback SPA para `BrowserRouter`, sin `_redirects`).
 - `public/_headers` — cache inmutable para `/assets/*`, `no-cache` para `index.html`, cabeceras básicas de seguridad (soportado por Workers static assets).
-- `public/robots.txt` — `Disallow: /` temporal (demo con contenido placeholder).
+- `public/robots.txt` — permite crawlers para previews sociales (ver sección de metadata); el `noindex` se mantiene con `meta robots` en `index.html`.
 - `.nvmrc` — Node 22 (en Cloudflare: fijar también `NODE_VERSION=22`).
 - `index.html` / `public/manifest.webmanifest` — branding “Barbería Norte”, `theme-color #0b0b0b`, `meta robots noindex`.
 
@@ -171,9 +171,18 @@ npx -y @insforge/cli db query "UPDATE public.profiles SET role='admin' WHERE pho
    - `VITE_INSFORGE_ANON_KEY=<anon_key pública>`
    - `VITE_DEFAULT_COUNTRY_CODE=53`
    - `NODE_VERSION=22`
-6. Deploy. URL esperada: `https://hairfitness.<subdominio>.workers.dev` (renombrando el Worker a `barberia-norte`: `https://barberia-norte.<subdominio>.workers.dev`).
+6. Deploy. URL actual: `https://hairfitness.albert8712.workers.dev/` (renombrando el Worker a `barberia-norte`: `https://barberia-norte.<subdominio>.workers.dev`).
 
 > Cloudflare construye en su CI y **no** lee `.env.local`. Si faltan las variables `VITE_*`, la app compila pero falla al autenticarse/reservar.
+
+### Metadata para redes sociales
+
+- Open Graph + Twitter Card en `index.html` con URLs absolutas a `https://hairfitness.albert8712.workers.dev/`.
+- Imagen OG: `public/og/barberia-norte-og.jpg` (1200×630, JPG, ~88 KB).
+- `public/robots.txt` permite crawlers (incluidos WhatsApp/Facebook/X/LinkedIn/Telegram/Slack/Discord) para que generen previews. El `meta robots noindex,nofollow` de `index.html` mantiene la demo fuera de buscadores.
+- Si cambia el dominio, actualizar `canonical`, `og:url`, `og:image` y `twitter:image` en `index.html`.
+- Para invalidar caché de previews: cambiar el nombre del archivo de imagen (ej. `barberia-norte-og-v2.jpg`) y usar el Sharing Debugger de Facebook/WhatsApp.
+- `public/icon.svg` actualizado al monograma “N” cobre/negro de la marca.
 
 ### Verificación post-deploy
 
@@ -188,7 +197,7 @@ npx -y @insforge/cli db query "UPDATE public.profiles SET role='admin' WHERE pho
 
 - Regenerar disponibilidad (30 días) desde `/admin` antes de mostrar.
 - El usuario demo anterior `+525500000001` tenía PIN `123456`; la UI ahora usa PIN de 4 dígitos. Crear/actualizar una cuenta demo con PIN `1234` antes de la demo.
-- Mantener `noindex` mientras haya placeholders `EDITAR`; quitar `robots.txt`/meta robots al publicar el sitio real.
+- Mantener `noindex` mientras la demo tenga placeholders; al publicar el sitio real, quitar el `meta robots` de `index.html` (y valorar `robots.txt` más permisivo).
 
 ## Plan de tareas
 
@@ -228,11 +237,12 @@ Leyenda: `[x]` hecho · `[ ]` pendiente · `[~]` en progreso.
 - [x] Generar disponibilidad por fecha (inicio/fin/intervalo).
 
 ### Fase 5 — Despliegue / siguientes mejoras
-- [~] Despliegue Cloudflare Workers static assets (config en `wrangler.jsonc`; falta reintentar deploy en dashboard y verificar URL).
+- [x] Despliegue Cloudflare Workers static assets en `https://hairfitness.albert8712.workers.dev/`.
+- [x] Metadata para redes sociales (Open Graph/Twitter Card, imagen OG 1200×630, robots para previews).
 - [ ] Reemplazar placeholders de `src/content/*` y fotos en `public/` por datos reales.
 - [ ] Regenerar slots 30 días y crear cuenta demo con PIN `1234` antes de enseñar.
 - [ ] Prueba en dispositivo real (iOS/Android): safe-areas, teclado, sms/wa links, swipe galería.
-- [ ] Quitar `noindex`/`robots.txt Disallow` cuando sea el sitio definitivo.
+- [ ] Quitar `meta robots noindex` cuando sea el sitio definitivo.
 - [ ] Evitar doble reserva también en UI con refresco optimista/estado en tiempo real (opcional realtime).
 - [ ] Bloquear slots pasados con mayor precisión por zona horaria (hoy se filtra por fecha en UI).
 - [ ] Panel admin: editar/cerrar días, ver rango semanal, marcar completada.

@@ -144,30 +144,34 @@ npx -y @insforge/cli db query "UPDATE public.profiles SET role='admin' WHERE pho
 
 **Pendiente de verificación en dispositivo real (no comprobable desde este entorno):** hover pegajoso en táctil, safe-areas con notch, teclado iOS sin zoom, swipe-to-close del modal de galería, apertura de enlaces `sms:`/`wa.me` en Android/iOS.
 
-## Despliegue en Cloudflare Pages (demo)
+## Despliegue en Cloudflare (demo)
 
-**Decisión (2026-12-16):** Cloudflare Pages con Git integration (repo `albert8712/hairfitness`, rama `main`), dominio gratis `https://barberia-norte.pages.dev`. No se usa dominio propio por ahora.
+**Decisión (2026-12-16):** Git integration con el repo `albert8712/hairfitness`, rama `main`.
+
+> **Nota importante:** el proyecto conectado en Cloudflare es un **Worker con static assets** (el flujo actual de “Workers & Pages → Connect to Git”), no un proyecto Pages clásico. Por eso el dominio gratis será `https://hairfitness.<subdominio>.workers.dev` (se puede renombrar el Worker a `barberia-norte` en el dashboard para obtener `barberia-norte.<subdominio>.workers.dev`). Para tener `*.pages.dev` hay que crear un proyecto **Pages** aparte y volver a usar `_redirects`.
 
 ### Archivos de despliegue incluidos
 
-- `public/_redirects` — fallback SPA: `/* /index.html 200` (necesario por `BrowserRouter`).
-- `public/_headers` — cache inmutable para `/assets/*`, `no-cache` para `index.html`, cabeceras básicas de seguridad.
+- `wrangler.jsonc` — config del Worker: `assets.directory = ./dist` y `assets.not_found_handling = "single-page-application"` (fallback SPA para `BrowserRouter`, sin `_redirects`).
+- `public/_headers` — cache inmutable para `/assets/*`, `no-cache` para `index.html`, cabeceras básicas de seguridad (soportado por Workers static assets).
 - `public/robots.txt` — `Disallow: /` temporal (demo con contenido placeholder).
-- `.nvmrc` — Node 22 (Cloudflare Pages: fijar también `NODE_VERSION=22`).
+- `.nvmrc` — Node 22 (en Cloudflare: fijar también `NODE_VERSION=22`).
 - `index.html` / `public/manifest.webmanifest` — branding “Barbería Norte”, `theme-color #0b0b0b`, `meta robots noindex`.
+
+> **No usar `public/_redirects` con `/* /index.html 200` en Workers static assets:** Cloudflare lo rechaza con `Infinite loop detected in this rule` (code 100324) porque `/index.html` se normaliza a `/` y vuelve a disparar la regla. El fallback SPA ya lo hace `not_found_handling`.
 
 ### Configuración en Cloudflare Dashboard
 
-1. Workers & Pages → Create → Pages → Connect to Git → `albert8712/hairfitness` (rama `main`).
+1. Workers & Pages → Create → Connect to Git → `albert8712/hairfitness` (rama `main`).
 2. Build command: `npm run build`
-3. Build output directory: `dist`
-4. Root directory: `/`
+3. Deploy command: `npx wrangler deploy`
+4. Build output / assets directory: `dist`
 5. Variables de entorno (Production y Preview):
    - `VITE_INSFORGE_BASE_URL=https://k85m2f4b.us-east.insforge.app`
    - `VITE_INSFORGE_ANON_KEY=<anon_key pública>`
    - `VITE_DEFAULT_COUNTRY_CODE=53`
    - `NODE_VERSION=22`
-6. Deploy. URL esperada: `https://barberia-norte.pages.dev` (o `barberia-norte-demo.pages.dev` si el nombre está ocupado).
+6. Deploy. URL esperada: `https://hairfitness.<subdominio>.workers.dev` (renombrando el Worker a `barberia-norte`: `https://barberia-norte.<subdominio>.workers.dev`).
 
 > Cloudflare construye en su CI y **no** lee `.env.local`. Si faltan las variables `VITE_*`, la app compila pero falla al autenticarse/reservar.
 
@@ -224,7 +228,7 @@ Leyenda: `[x]` hecho · `[ ]` pendiente · `[~]` en progreso.
 - [x] Generar disponibilidad por fecha (inicio/fin/intervalo).
 
 ### Fase 5 — Despliegue / siguientes mejoras
-- [~] Despliegue Cloudflare Pages (archivos/config preparados; falta conectar repo en dashboard y verificar URL).
+- [~] Despliegue Cloudflare Workers static assets (config en `wrangler.jsonc`; falta reintentar deploy en dashboard y verificar URL).
 - [ ] Reemplazar placeholders de `src/content/*` y fotos en `public/` por datos reales.
 - [ ] Regenerar slots 30 días y crear cuenta demo con PIN `1234` antes de enseñar.
 - [ ] Prueba en dispositivo real (iOS/Android): safe-areas, teclado, sms/wa links, swipe galería.

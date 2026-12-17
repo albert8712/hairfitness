@@ -25,3 +25,7 @@ dist/
 .roo
 .trae
 .windsurf
+
+.dev.vars*
+!.dev.vars.example
+!.env.example

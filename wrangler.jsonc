@@ -1,6 +1,4 @@
 {
-  // Cloudflare Workers (static assets) configuration.
-  // SPA fallback is handled by not_found_handling, NOT by _redirects.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hairfitness",
   "compatibility_date": "2026-12-10",
@@ -8,7 +6,6 @@
     "enabled": true
   },
   "assets": {
-    "directory": "./dist",
     "not_found_handling": "single-page-application"
   }
 }
